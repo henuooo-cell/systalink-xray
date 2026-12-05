@@ -1,0 +1,22 @@
+{
+  "log": {"loglevel": "warning"},
+  "inbounds": [
+    {
+      "port": __PORT__,
+      "listen": "0.0.0.0",
+      "protocol": "vless",
+      "settings": {
+        "clients": [{"id": "e23d31ca-ce01-44b9-bd9a-35644b586c30"}],
+        "decryption": "none"
+      },
+      "streamSettings": {
+        "network": "ws",
+        "wsSettings": {"path": "/60da842c705bcc7c08bcc185eb66740c"}
+      }
+    }
+  ],
+  "outbounds": [
+    {"protocol": "freedom", "settings": {"domainStrategy": "UseIPv4"}, "tag": "direct"},
+    {"protocol": "blackhole", "tag": "blocked"}
+  ]
+}
